@@ -8,7 +8,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -29,8 +29,11 @@ HEADERS = {
 }
 
 EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
-# 1 leading digit + 6 to 14 more digits (7-15 digits total), allowing spaces/dashes/dots/parens
-PHONE_REGEX = re.compile(r"\+?\d(?:[ \t().-]*\d){6,14}")
+# 7-15 digits total. Optional leading "(" and "+", then digits separated by spaces (incl. non-breaking),
+# dashes (incl. unicode dashes), dots, slashes or parens. Must not sit inside a longer word/number.
+PHONE_REGEX = re.compile(
+    r"(?<![\w+])\(?\+?\d(?:[ \t\u00a0().\u2010-\u2015/-]*\d){6,14}(?!\d)"
+)
 
 REVEAL_KEYWORDS = (
     "nummer", "telefon", "anzeigen", "show", "reveal", "phone", "number", "sichtbar", "freischalten"
@@ -142,16 +145,56 @@ def fetch_fast(url: str) -> tuple[str, str | None, bool]:
 
 
 def clean_phone_match(raw: str) -> tuple[str, str] | None:
-    """Returns (formatted_phone, digits_only) if valid, else None."""
-    cleaned = re.sub(r"[ \t]+", " ", raw).strip()
-    digits = re.sub(r"\D", "", cleaned)
-    if not (7 <= len(digits) <= 15):
+    """Returns (formatted_phone, digits_only) if valid, else None.
+
+    formatted_phone is normalised to an optional leading "+" followed by digit
+    groups separated by single spaces, e.g. "+49 171 1234567" or "030 123456".
+    digits_only is always exactly the digits of formatted_phone, so de-duplication
+    on digits works the same whether it is computed here or from the stored string.
+    """
+    # tel: links are often URL-encoded ("%20", "%2B") and may start with "tel:" or "//"
+    cleaned = re.sub(r"\s+", " ", unquote(raw or "")).strip()
+    cleaned = re.sub(r"^(?:tel:)?/*", "", cleaned, flags=re.IGNORECASE)
+
+    # Drop extensions / pauses ("+49 30 123456;ext=12", "030 123456 x45") so they don't become digits
+    cleaned = re.split(r"[;,]", cleaned, maxsplit=1)[0]
+    cleaned = re.sub(r"(?i)\s*(?:ext\.?|x)\s*\d+\s*$", "", cleaned).strip()
+
+    # Unify unicode dashes, then reject anything that still has letters or odd symbols
+    cleaned = re.sub(r"[\u2010-\u2015]", "-", cleaned)
+    if re.search(r"[^\d\s+().\-/]", cleaned):
         return None
-    if re.fullmatch(r"\d{1,4}[-/]\d{1,2}[-/]\d{1,4}", cleaned):
+
+    # Dates (15.01.2024, 15/01/2024, 01-15-2024, 2024-01-15) are not phone numbers
+    if re.match(
+        r"(?:(?:0?[1-9]|[12]\d|3[01])[./-](?:0?[1-9]|[12]\d|3[01])[./-](?:\d{4}|\d{2})"
+        r"|\d{4}[./-](?:0?[1-9]|1[0-2])[./-](?:0?[1-9]|[12]\d|3[01]))(?![\d./-])",
+        cleaned,
+    ):
+        return None
+
+    # Leading "(" / spaces (e.g. "(+49) 171 ..." or "(030) 123456") are formatting only
+    cleaned = cleaned.lstrip("( ")
+
+    # International access prefix "00" is the same as "+"
+    if cleaned.startswith("00"):
+        cleaned = "+" + cleaned[2:]
+    international = cleaned.startswith("+")
+
+    # "+49 (0) 171 ..." -> the (0) is a national trunk digit and must not count as a digit
+    if international:
+        cleaned = re.sub(r"\(\s*0\s*\)", " ", cleaned)
+
+    # Every run of separators (space, dash, dot, slash, parens, stray plus) becomes one space
+    cleaned = re.sub(r"\D+", " ", cleaned).strip()
+    formatted = ("+" if international else "") + cleaned
+
+    digits = re.sub(r"\D", "", formatted)
+    if not (7 <= len(digits) <= 15):
         return None
     if len(set(digits)) <= 1:
         return None
-    return cleaned, digits
+    return formatted, digits
 
 
 def extract_phones_from_text(text: str) -> list[tuple[str, str]]:
