@@ -1,40 +1,9 @@
 {
-  "last_updated": "2026-12-03T00:15:52.640852+00:00",
+  "last_updated": "2026-12-04T16:56:48.072729+00:00",
   "scraped_urls": [
-    "https://wellows.com/?ref=producthunt&utm_source=producthunt"
+    "https://asgodlike.cyou/"
   ],
-  "pages_crawled": 20,
-  "total_records": 5,
-  "contacts": [
-    {
-      "name": "Book a demo",
-      "email": "",
-      "phone": "1-10 11-50 51-200 201",
-      "source": "https://wellows.com/book-a-demo/?page=homepage"
-    },
-    {
-      "name": "Book a demo",
-      "email": "",
-      "phone": "1000 1000",
-      "source": "https://wellows.com/book-a-demo/?page=homepage"
-    },
-    {
-      "name": "GEO for Agencies: Sell AI Visibility Under Your Brand | Wellows",
-      "email": "",
-      "phone": "961 35 (3.5",
-      "source": "https://wellows.com/solutions/agencies"
-    },
-    {
-      "name": "Your setup",
-      "email": "",
-      "phone": "20 40 100 200",
-      "source": "https://wellows.com/solutions/agencies"
-    },
-    {
-      "name": "Sample AEO pitch deck for yourbrand.example, prepared by [Your Agency]",
-      "email": "hello@youragency.example",
-      "phone": "",
-      "source": "https://wellows.com/wp-content/uploads/2026/09/index.html"
-    }
-  ]
+  "pages_crawled": 1,
+  "total_records": 0,
+  "contacts": []
 }
