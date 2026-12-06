@@ -1,9 +1,594 @@
 {
-  "last_updated": "2026-12-06T17:18:10.446893+00:00",
+  "last_updated": "2026-12-06T18:30:31.428503+00:00",
   "scraped_urls": [
     "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
   ],
-  "pages_crawled": 1,
-  "total_records": 0,
-  "contacts": []
+  "pages_crawled": 20,
+  "total_records": 73,
+  "contacts": [
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "convers@ions.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "to@tend.learn",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "convers@ion.together",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "pl@form.insight",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "recommend@ions.2.don",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "retinop@hy.now",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "situ@ions.th",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "s@isfaction.register",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Lisa Feulner, M.D., Ph.D.\u00a0\u2013 Ophthalmology Management | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "p@ients.the",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/lisa-feulner-m-d-ph-d-7b4217102"
+    },
+    {
+      "name": "Services",
+      "first_name": "",
+      "last_name": "",
+      "email": "upd@es.you",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "Services",
+      "first_name": "",
+      "last_name": "",
+      "email": "affili@es.affili",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "2. Obligations",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.you",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "2.4 Notices and Messages",
+      "first_name": "",
+      "last_name": "",
+      "email": "th@period.to",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "2.4 Notices and Messages",
+      "first_name": "",
+      "last_name": "",
+      "email": "d@e.learn",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "2. Obligations",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.if",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "10. How To Contact Us",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.our",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "rel@ionships.table",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.by",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "services.affili@es.affili",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "fe@ure.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "d@e.2.oblig",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "d@e.please",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "fe@ure.others",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.the",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "termin@ion.you",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "User Agreement | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "viol@ions.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement"
+    },
+    {
+      "name": "3. How We Share Information",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "3. How We Share Information",
+      "first_name": "",
+      "last_name": "",
+      "email": "pl@forms.excerpts",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "4. Your Choices & Obligations",
+      "first_name": "",
+      "last_name": "",
+      "email": "d@a.you",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "upd@es.change",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "d@a.rel",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "d@a.our",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "d@a.stay",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "notific@ions.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "d@a.surveys",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "investig@ions.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "ch@experience.subject",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "inaccur@e.object",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "LinkedIn Privacy Policy",
+      "first_name": "LinkedIn",
+      "last_name": "Privacy Policy",
+      "email": "and@tacks.however",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy"
+    },
+    {
+      "name": "Cookie Policy | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "applic@ion.these",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy"
+    },
+    {
+      "name": "What third parties use these technologies in connection with our Services?",
+      "first_name": "",
+      "last_name": "",
+      "email": "personaliz@ion.you",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy"
+    },
+    {
+      "name": "Cookie Policy | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "loc@ions.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy"
+    },
+    {
+      "name": "Cookie Policy | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "inform@ion.opt",
+      "phone": "",
+      "source": "https://www.linkedin.com/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy"
+    },
+    {
+      "name": "So you say you want to start a podcast? Based on latest estimates, roughly 40 to 47% of podcasts sto",
+      "first_name": "",
+      "last_name": "",
+      "email": "p@ients.john",
+      "phone": "",
+      "source": "https://www.linkedin.com/posts/nacinovich_so-you-say-you-want-to-start-a-podcast-based-activity-7524810012729225216-SYtu"
+    },
+    {
+      "name": "So you say you want to start a podcast? Based on latest estimates, roughly 40 to 47% of podcasts sto",
+      "first_name": "",
+      "last_name": "",
+      "email": "convers@ion.but",
+      "phone": "",
+      "source": "https://www.linkedin.com/posts/nacinovich_so-you-say-you-want-to-start-a-podcast-based-activity-7524810012729225216-SYtu"
+    },
+    {
+      "name": "International Healthcare Media, LLC | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "w@tenberg.thank",
+      "phone": "",
+      "source": "https://www.linkedin.com/company/international-healthcare-media-llc?trk=public_profile__posts-text"
+    },
+    {
+      "name": "A STARTING POINT IN ADDRESSING THE OPIOID CRISIS IN THE UNITED STATES",
+      "first_name": "",
+      "last_name": "",
+      "email": "st@es.according",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich",
+      "first_name": "Mario",
+      "last_name": "Nacinovich",
+      "email": "instagram@instaplacesphotos.https",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "publisher@pharmaguy.com",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Pharmaceutical Executive\u00ae 2021 APEX Award - Ophthalmology",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "phone": "301375509",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "PR News\u2019 Top Places to Work in PR",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "phone": "300757824",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "phone": "2045-855",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "phone": "17538068.2015.111",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "gr@eful.for",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "tre@ment.gas",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "reput@ion.the",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "str@egy.drawing",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "organiz@ions.weniger",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "implement@ion.five",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "implement@ion.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "c@egory.elite",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "d@a.an",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "m@erials.the",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "p@ients.an",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "p@ient.additionally",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "p@ients.within",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "st@es.founded",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "str@egy.mario",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "unm@ched.he",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "consult@ion.hillary",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "c@egory.it",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Mario Nacinovich\u00a0\u2013 BVI Medical | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "hello@medevise-consulting.com",
+      "phone": "",
+      "source": "https://www.linkedin.com/in/nacinovich"
+    },
+    {
+      "name": "Ophthalmology 360\u00ae | LinkedIn",
+      "first_name": "",
+      "last_name": "",
+      "email": "pl@form.we",
+      "phone": "",
+      "source": "https://www.linkedin.com/company/ophthalmology360?trk=public_profile__posts-text"
+    }
+  ]
 }
