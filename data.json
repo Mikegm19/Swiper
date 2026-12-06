@@ -1,9 +1,130 @@
 {
-  "last_updated": "2026-12-04T17:12:45.954006+00:00",
+  "last_updated": "2026-12-06T15:45:57.519608+00:00",
   "scraped_urls": [
-    "https://www.tripadvisor.com/AttractionProductReview-g187895-d16796242-The_Best_tour_in_Florence_Renaissance_Medici_by_a_storyteller-Florence_Tuscany.html"
+    "http://assessor.lacounty.gov/"
   ],
-  "pages_crawled": 1,
-  "total_records": 0,
-  "contacts": []
+  "pages_crawled": 10,
+  "total_records": 20,
+  "contacts": [
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "90012 213 974 3211",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "1 888 807 2111",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "213 974 3211",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "818 833 6000",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "91733 626 258 6001",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "626 258 6001",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "90210 310 665 5300",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "310 665 5300",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "90755 562 256 1701",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "562 256 1701",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "90230 310 665 5300",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "93535 661 940 6700",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "661 940 6700",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "91384 818 833 6300",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "818 833 6300",
+      "source": "http://assessor.lacounty.gov"
+    },
+    {
+      "name": "Headquarters",
+      "email": "",
+      "phone": "90012 2770",
+      "source": "https://assessor.lacounty.gov/contact/officelocations"
+    },
+    {
+      "name": "Headquarters",
+      "email": "",
+      "phone": "888 807 2111",
+      "source": "https://assessor.lacounty.gov/contact/officelocations"
+    },
+    {
+      "name": "Assessor - Office Locations",
+      "email": "",
+      "phone": "213 974 3211 888",
+      "source": "https://assessor.lacounty.gov/contact/officelocations"
+    },
+    {
+      "name": "Assessor - Office Locations",
+      "email": "",
+      "phone": "807 2111",
+      "source": "https://assessor.lacounty.gov/contact/officelocations"
+    },
+    {
+      "name": "Assessor",
+      "email": "",
+      "phone": "60 90 110",
+      "source": "http://assessor.lacounty.gov/forms"
+    }
+  ]
 }
