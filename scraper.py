@@ -8,7 +8,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import unquote, urldefrag, urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -29,11 +29,7 @@ HEADERS = {
 }
 
 EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
-# 7-15 digits total. Optional leading "(" and "+", then digits separated by spaces (incl. non-breaking),
-# dashes (incl. unicode dashes), dots, slashes or parens. Must not sit inside a longer word/number.
-PHONE_REGEX = re.compile(
-    r"(?<![\w+])\(?\+?\d(?:[ \t\u00a0().\u2010-\u2015/-]*\d){6,14}(?!\d)"
-)
+PHONE_REGEX = re.compile(r"\+?\d(?:[ \t().-]*\d){6,14}")
 
 REVEAL_KEYWORDS = (
     "nummer", "telefon", "anzeigen", "show", "reveal", "phone", "number", "sichtbar", "freischalten"
@@ -42,6 +38,13 @@ REVEAL_KEYWORDS = (
 GENERIC_UI_LABELS = {
     "impressum", "datenschutz", "cookie", "cookies", "menü", "menu", "login",
     "privacy", "terms", "contact", "kontakt", "home", "startseite", "mehr", "more"
+}
+
+COMPANY_MARKERS = {
+    "gmbh", "ug", "ag", "kg", "ohg", "kgaa", "e.k.", "ek", "mbh",
+    "ltd", "llc", "inc", "corp", "co.", "company", "group", "studio",
+    "tischlerei", "service", "services", "zentrum", "center", "centre",
+    "shop", "store", "markt", "hotel", "restaurant", "klinik", "praxis"
 }
 
 SKIP_EXTENSIONS = (
@@ -145,56 +148,15 @@ def fetch_fast(url: str) -> tuple[str, str | None, bool]:
 
 
 def clean_phone_match(raw: str) -> tuple[str, str] | None:
-    """Returns (formatted_phone, digits_only) if valid, else None.
-
-    formatted_phone is normalised to an optional leading "+" followed by digit
-    groups separated by single spaces, e.g. "+49 171 1234567" or "030 123456".
-    digits_only is always exactly the digits of formatted_phone, so de-duplication
-    on digits works the same whether it is computed here or from the stored string.
-    """
-    # tel: links are often URL-encoded ("%20", "%2B") and may start with "tel:" or "//"
-    cleaned = re.sub(r"\s+", " ", unquote(raw or "")).strip()
-    cleaned = re.sub(r"^(?:tel:)?/*", "", cleaned, flags=re.IGNORECASE)
-
-    # Drop extensions / pauses ("+49 30 123456;ext=12", "030 123456 x45") so they don't become digits
-    cleaned = re.split(r"[;,]", cleaned, maxsplit=1)[0]
-    cleaned = re.sub(r"(?i)\s*(?:ext\.?|x)\s*\d+\s*$", "", cleaned).strip()
-
-    # Unify unicode dashes, then reject anything that still has letters or odd symbols
-    cleaned = re.sub(r"[\u2010-\u2015]", "-", cleaned)
-    if re.search(r"[^\d\s+().\-/]", cleaned):
-        return None
-
-    # Dates (15.01.2024, 15/01/2024, 01-15-2024, 2024-01-15) are not phone numbers
-    if re.match(
-        r"(?:(?:0?[1-9]|[12]\d|3[01])[./-](?:0?[1-9]|[12]\d|3[01])[./-](?:\d{4}|\d{2})"
-        r"|\d{4}[./-](?:0?[1-9]|1[0-2])[./-](?:0?[1-9]|[12]\d|3[01]))(?![\d./-])",
-        cleaned,
-    ):
-        return None
-
-    # Leading "(" / spaces (e.g. "(+49) 171 ..." or "(030) 123456") are formatting only
-    cleaned = cleaned.lstrip("( ")
-
-    # International access prefix "00" is the same as "+"
-    if cleaned.startswith("00"):
-        cleaned = "+" + cleaned[2:]
-    international = cleaned.startswith("+")
-
-    # "+49 (0) 171 ..." -> the (0) is a national trunk digit and must not count as a digit
-    if international:
-        cleaned = re.sub(r"\(\s*0\s*\)", " ", cleaned)
-
-    # Every run of separators (space, dash, dot, slash, parens, stray plus) becomes one space
-    cleaned = re.sub(r"\D+", " ", cleaned).strip()
-    formatted = ("+" if international else "") + cleaned
-
-    digits = re.sub(r"\D", "", formatted)
+    cleaned = re.sub(r"[ \t]+", " ", raw).strip()
+    digits = re.sub(r"\D", "", cleaned)
     if not (7 <= len(digits) <= 15):
+        return None
+    if re.fullmatch(r"\d{1,4}[-/]\d{1,2}[-/]\d{1,4}", cleaned):
         return None
     if len(set(digits)) <= 1:
         return None
-    return formatted, digits
+    return cleaned, digits
 
 
 def extract_phones_from_text(text: str) -> list[tuple[str, str]]:
@@ -211,6 +173,27 @@ def extract_phones_from_text(text: str) -> list[tuple[str, str]]:
     return results
 
 
+def normalize_email_text(text: str) -> str:
+    # Unwrap common text-obfuscated emails like "info [at] example [dot] com"
+    out = re.sub(r"\s*[\[(]?\s*(?:at|@)\s*[\])]?\s*", "@", text, flags=re.IGNORECASE)
+    out = re.sub(r"\s*[\[(]?\s*(?:dot|\.)\s*[\])]?\s*", ".", out, flags=re.IGNORECASE)
+    return out
+
+
+def extract_emails_from_text(text: str) -> list[str]:
+    cleaned_text = normalize_email_text(text)
+    found = []
+    seen = set()
+    for match in EMAIL_REGEX.findall(cleaned_text):
+        addr = match.strip().lower().rstrip(".")
+        if addr.endswith((".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")):
+            continue
+        if addr not in seen:
+            seen.add(addr)
+            found.append(addr)
+    return found
+
+
 def is_usable_name(candidate: str) -> bool:
     txt = re.sub(r"\s+", " ", candidate or "").strip()
     if not (2 <= len(txt) <= 80):
@@ -218,20 +201,52 @@ def is_usable_name(candidate: str) -> bool:
     low = txt.lower()
     if low in GENERIC_UI_LABELS or low.startswith(("tel:", "mailto:", "http", "www.")):
         return False
-    # Reject strings that are mostly digits/punctuation
     digits = len(re.sub(r"\D", "", txt))
-    if digits > len(txt) * 0.5:
+    if digits > len(txt) * 0.4:
         return False
     return True
 
 
+def split_person_name(raw_name: str) -> tuple[str, str]:
+    """
+    Returns (first_name, last_name) only when the string plausibly represents
+    a person's name rather than a company, category, or multi-word phrase.
+    """
+    cleaned = re.sub(r"\s+", " ", raw_name or "").strip(" -–—|,;:/")
+    if not cleaned or "@" in cleaned or any(ch.isdigit() for ch in cleaned):
+        return "", ""
+    if any(ch in cleaned for ch in ("&", "/", "+", "(", ")", "[", "]")):
+        return "", ""
+
+    parts = cleaned.split(" ")
+    if not (2 <= len(parts) <= 3):
+        return "", ""
+
+    lowered_parts = {p.lower().strip(".,") for p in parts}
+    if lowered_parts & COMPANY_MARKERS:
+        return "", ""
+
+    word_re = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ.'-]*$")
+    if not all(word_re.match(p) for p in parts):
+        return "", ""
+
+    first_name = parts[0]
+    last_name = " ".join(parts[1:])
+    return first_name, last_name
+
+
 def find_local_name(el, fallback_title: str) -> str:
-    """Checks the element and up to 2 parent levels for a clean listing heading/name."""
     candidates = [el]
     curr = el
-    for _ in range(2):
+    for _ in range(3):
         if curr and getattr(curr, "parent", None):
             curr = curr.parent
+            if getattr(curr, "name", None) in ("body", "html", "main"):
+                break
+            # Stop if this container holds multiple distinct phone numbers
+            container_text = re.sub(r"\s+", " ", curr.get_text(" ", strip=True))
+            if len(extract_phones_from_text(container_text)) > 1:
+                break
             candidates.append(curr)
 
     for scope in candidates:
@@ -271,28 +286,30 @@ def parse_page(html: str, source_url: str, allowed_domain: str) -> tuple[list[di
     seen_phones_on_page = set()
     seen_emails_on_page = set()
 
+    def build_record(name: str, email: str, phone: str) -> dict:
+        clean_name = (name.strip() or title)[:100]
+        first_name, last_name = split_person_name(clean_name)
+        return {
+            "name": clean_name,
+            "first_name": first_name,
+            "last_name": last_name,
+            "email": email.strip(),
+            "phone": phone.strip(),
+            "source": source_url,
+        }
+
     def add_phone(name: str, phone: str, digits: str):
         if digits in seen_phones_on_page:
             return
         seen_phones_on_page.add(digits)
-        contacts.append({
-            "name": (name.strip() or title)[:100],
-            "email": "",
-            "phone": phone.strip(),
-            "source": source_url,
-        })
+        contacts.append(build_record(name, "", phone))
 
     def add_email(name: str, email: str):
         norm_mail = email.strip().lower()
         if not norm_mail or norm_mail in seen_emails_on_page:
             return
         seen_emails_on_page.add(norm_mail)
-        contacts.append({
-            "name": (name.strip() or title)[:100],
-            "email": email.strip(),
-            "phone": "",
-            "source": source_url,
-        })
+        contacts.append(build_record(name, norm_mail, ""))
 
     # 1. Direct tel: and mailto: links
     for a in soup.find_all("a", href=True):
@@ -303,25 +320,32 @@ def parse_page(html: str, source_url: str, allowed_domain: str) -> tuple[list[di
             if parsed_tel:
                 add_phone(label, parsed_tel[0], parsed_tel[1])
         elif href.lower().startswith("mailto:"):
-            mail = href[7:].split("?")[0].strip()
-            add_email(label, mail)
+            mail_candidates = extract_emails_from_text(href[7:].split("?")[0])
+            for mail in mail_candidates:
+                add_email(label, mail)
 
-    # 2. Compact listing blocks so each phone stays tied to its local heading
+    # 2. Compact listing blocks for both phones and emails
     for node in soup.find_all(["div", "li", "tr", "article", "p", "span"]):
         raw_txt = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
-        if not raw_txt or len(raw_txt) > 260:
+        if not raw_txt or len(raw_txt) > 320:
             continue
-        for phone, digits in extract_phones_from_text(raw_txt):
-            if digits not in seen_phones_on_page:
-                add_phone(find_local_name(node, title), phone, digits)
 
-    # 3. Remaining visible phones/emails on page
+        phones = extract_phones_from_text(raw_txt)
+        emails = extract_emails_from_text(raw_txt)
+        if phones or emails:
+            local_name = find_local_name(node, title)
+            for phone, digits in phones:
+                add_phone(local_name, phone, digits)
+            for mail in emails:
+                add_email(local_name, mail)
+
+    # 3. Page-wide fallback for any remaining visible phones or emails
     visible_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
     for phone, digits in extract_phones_from_text(visible_text):
         add_phone(title, phone, digits)
 
-    for email in EMAIL_REGEX.findall(visible_text):
-        add_email(title, email)
+    for mail in extract_emails_from_text(visible_text):
+        add_email(title, mail)
 
     return contacts, links
 
@@ -370,7 +394,6 @@ def spider_with_playwright(seed_urls: list[str], allowed_domain: str, already_vi
                 page.mouse.wheel(0, random.randint(400, 900))
                 time.sleep(random.uniform(0.5, 1.0))
 
-                # Safely click up to 8 visible phone/number reveal controls per page
                 clickables = page.locator("button, a, [role='button']")
                 clicked_count = 0
                 for i in range(min(clickables.count(), 40)):
@@ -510,9 +533,16 @@ def main() -> None:
 
     with open(OUTPUT_CSV, mode="w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["Name", "Email", "Phone", "Source"])
+        writer.writerow(["Name", "First Name", "Last Name", "Email", "Phone", "Source"])
         for c in combined_contacts:
-            writer.writerow([c["name"], c["email"], c["phone"], c["source"]])
+            writer.writerow([
+                c["name"],
+                c.get("first_name", ""),
+                c.get("last_name", ""),
+                c["email"],
+                c["phone"],
+                c["source"],
+            ])
 
     print(f"\n[SUCCESS] Crawled {total_pages_crawled} pages across {len(seeds)} site(s).")
     print(f"[SUCCESS] Saved {len(combined_contacts)} unique contacts to data.json and contacts_export.csv.")
