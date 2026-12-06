@@ -662,7 +662,7 @@
       const clearedCount = rawContacts.length - activeContacts.length;
 
       visibleContacts = activeContacts.filter(c =>
-        `${c.name} ${c.email} ${c.phone} ${c.source}`.toLowerCase().includes(q)
+        `${c.name} ${c.first_name || ""} ${c.last_name || ""} ${c.email} ${c.phone} ${c.source}`.toLowerCase().includes(q)
       );
 
       const updated = lastTimestamp ? new Date(lastTimestamp).toLocaleString() : "Unknown";
@@ -682,11 +682,18 @@
     }
 
     function downloadVCard(contact) {
-      const name = (contact.name && contact.name !== "Unknown")
-        ? contact.name
+      const fullName = (contact.name && contact.name !== "Unknown" && contact.name !== "Listing")
+        ? contact.name.trim()
         : (contact.phone || contact.email || "Scraped Contact");
 
-      const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${name}`, `N:${name};;;;`];
+      const firstName = (contact.first_name || "").trim();
+      const lastName = (contact.last_name || "").trim();
+
+      const nField = (firstName && lastName)
+        ? `${lastName};${firstName};;;`
+        : `${fullName};;;;`;
+
+      const lines = ["BEGIN:VCARD", "VERSION:3.0", `N:${nField}`, `FN:${fullName}`];
       if (contact.phone) lines.push(`TEL;TYPE=CELL:${contact.phone}`);
       if (contact.email) lines.push(`EMAIL;TYPE=INTERNET:${contact.email}`);
       if (contact.source) lines.push(`NOTE:Scraped from ${contact.source}`);
@@ -696,7 +703,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${name.replace(/[^a-z0-9]/gi, "_")}.vcf`;
+      a.download = `${fullName.replace(/[^a-z0-9]/gi, "_")}.vcf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -858,11 +865,13 @@
     }
 
     function downloadCsv() {
-      const headers = ["Name", "Email", "Phone", "Source"];
+      const headers = ["Name", "First Name", "Last Name", "Email", "Phone", "Source"];
       const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
       const lines = [
         headers.join(","),
-        ...visibleContacts.map(c => [c.name, c.email, c.phone, c.source].map(esc).join(","))
+        ...visibleContacts.map(c =>
+          [c.name, c.first_name || "", c.last_name || "", c.email, c.phone, c.source].map(esc).join(",")
+        )
       ];
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
